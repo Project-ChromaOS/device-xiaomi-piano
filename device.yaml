@@ -8,13 +8,12 @@ device:
   gpu_profile: qcom-adreno
 
 boot:
-  uefi: boot/uefi.img
-  dtbo: boot/dtbo_a.img
+  uefi_repo: xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi
+  bootmgr: external
   kernel: kernel/Image
   dtb: kernel/sm8750-xiaomi-piano-desktop.dtb
   esp_subdir: fydeos
   image_relpath: /fydeos/fydeos.img
-  partlabel: win_data
   rootpart: 3
   timeout: 3
   cmdline:

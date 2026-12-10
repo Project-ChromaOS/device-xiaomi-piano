@@ -22,7 +22,7 @@ Reference device enablement repository for **Xiaomi Pad 8 Pro (`piano` / Qualcom
 
 - **Kernel (`7.4.0-rc2-piano-fydeos`)**: [`Project-ChromaOS/linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) (`arch/arm64/dts/qcom/sm8750-xiaomi-piano-desktop.dts`)
   - Fragment merge order under `arch/arm64/configs/`: `defconfig` + `sm8750-desktop.config` + `sm8750-peripherals.config` + `piano-desktop-diag.config` + `piano-persistent.config` + `piano-release.config` (plus `sm8750-waydroid.config` for ARC++ / containers).
-- **UEFI Firmware**: [`Project-ChromaOS/UEFI-ChromaOS`](https://github.com/Project-ChromaOS/UEFI-ChromaOS) (`configs/sm8750_defconfig`)
+- **UEFI Firmware**: [`xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi`](https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi) (`Mu-Silicium` + `selector` + Visor boot manager on the ESP — no `uefi_a` or `dtbo_a` partition replacement required)
 
 ## Building a Flashable Release
 
@@ -44,12 +44,14 @@ sudo python3 tools/verify-image.py \
   --kver 7.4.0-rc2-piano-fydeos
 ```
 
-## Flashing (`loopback` mode)
+## Flashing (`loopback` dual-boot with Visor)
 
-1. Unlock Bootloader and ensure an `ESP` (FAT32) partition and host data partition (`win_data` NTFS, or Android `userdata` ext4/f2fs) exist.
-2. Verify integrity and flash `UEFI-ChromaOS` + DTBO:
+1. Unlock Bootloader and install [`android_device_xiaomi_piano-uefi`](https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi):
+   - Either flash `piano-uefi-*-installer.zip` in OrangeFox / TWRP (automatically injects `selector` + `Mu-piano.img` into `boot_a`/`boot_b` and creates a 512 MiB Visor `ESP` if needed),
+   - Or test non-destructively once via `fastboot boot boot-uefi.img`.
+2. Copy the ChromaOS ESP payload (`esp/loader/entries/chroma-piano.conf` and `esp/fydeos/`) onto your mounted `ESP` without overwriting Visor (`EFI/BOOT/BOOTAA64.EFI`):
    ```bash
-   ./flash.sh --release ./dist/xiaomi-piano --slot a
+   ./flash.sh --release ./dist/xiaomi-piano --esp-mount /mnt/esp
    ```
-3. Copy `./dist/xiaomi-piano/esp/` contents to the root of your `ESP` partition (`EFI/Boot/bootaa64.efi`, `loader/`, `fydeos/`).
-4. Decompress `fydeos/fydeos.img.gz` and place `fydeos.img` at `<HostPartition>/fydeos/fydeos.img`.
+3. Decompress `fydeos/fydeos.img.gz` and place `fydeos.img` at `<userdata>/media/0/fydeos/fydeos.img` (or `<userdata|win_data>/fydeos/fydeos.img`). ChromaOS's universal `initramfs` probes `win_data`, `Data`, `userdata`, `chroma`, and `linux` automatically.
+4. Select **Xiaomi Pad 8 Pro (FydeOS 23.1)** inside the **Visor** boot menu (volume keys move, power selects).
