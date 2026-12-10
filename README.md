@@ -1,5 +1,9 @@
 # device-xiaomi-piano
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Device: Xiaomi Pad 8 Pro](https://img.shields.io/badge/Device-Xiaomi%20Pad%208%20Pro%20(piano)-orange)
+![SoC: SM8750](https://img.shields.io/badge/SoC-Snapdragon%208%20Elite%20(sm8750)-blue)
+
 Reference device enablement repository for **Xiaomi Pad 8 Pro (`piano` / Qualcomm SM8750)** under [**Project ChromaOS**](https://github.com/Project-ChromaOS/ChromaOS).
 
 ## Hardware Support Matrix
@@ -12,7 +16,7 @@ Reference device enablement repository for **Xiaomi Pad 8 Pro (`piano` / Qualcom
 | **GPU** | Adreno 830 (`3d00000.gpu` + `3d6c000.gmu`) | `drm/msm` + Mesa Turnip/Freedreno (`soc/qcom-adreno`) | No downstream `/dev/kgsl-3d0` |
 | **Touchscreen** | Novatek NT36532E THP (`spi1.0`) | `nt36532e_thp`, `spi_geni_qcom` + `piano-touchd` | `piano-touch.conf` reads `/dev/nvt-thp-spi1.0` into `uinput` |
 | **Keyboard & Pen Dock** | Nanosic WN8030 + SC96231 | `hid_nanosic_wn8030`, `sc96231_charger` | Keyboard, tablet mode switch, magnetic pen dock |
-| **Wi-Fi / Bluetooth** | Qualcomm WCN7860 hw2.0 (`17cb:110e`) | `ath12k_wifi7_pci`, `hci_uart` (`qca`) | BDF + QCA BT firmware in `firmware/firmware.tar.zst` |
+| **Wi-Fi / Bluetooth** | Qualcomm WCN7860 hw2.0 (`17cb:110e`) | `ath12k_wifi7_pci`, `hci_uart` (`qca`) | BDF + QCA BT firmware in `Project-ChromaOS/firmware` (`wlan/qcom-wcn7860`) |
 | **Audio** | ADSP + Q6APM + 4x Foursemi FS19xx | `qcom_q6v5_pas`, `snd_soc_sc8280xp`, `snd_soc_fs19xx` | ALSA UCM2 `Xiaomi-Pad-8-Pro` (`ucm2/conf.d/sm8750/`) |
 | **Video Codec** | Iris VPU35 | `qcom_iris` | `qcom/sm8750/vpu35_4v.mbn` |
 | **USB-C / DP / Charging** | DWC3 + PMIC GLINK + UCSI + Xiaomi MCA | `dwc3_qcom`, `phy_qcom_qmp_combo`, `pmic_glink_altmode`, `ucsi_glink` | Dual `bq27z561` fuel gauges + `sc8541_charger` |
