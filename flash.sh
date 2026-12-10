@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Helper to install built ChromaOS ESP payload onto a Visor-managed ESP
-# (xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi)
+# (Project-ChromaOS/UEFI-ChromaOS, based on android_device_xiaomi_piano-uefi)
 # and/or temporary-boot a wrapped boot-uefi.img via fastboot.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -87,7 +87,7 @@ if [[ -n "$BOOT_IMG" ]]; then
 fi
 
 if [[ -z "$ESP_MOUNT" && -z "$BOOT_IMG" ]]; then
-  echo "Xiaomi Pad 8 Pro uses android_device_xiaomi_piano-uefi (Mu-Silicium + Visor in boot.img)."
+  echo "Xiaomi Pad 8 Pro uses Project-ChromaOS/UEFI-ChromaOS (Mu-Silicium + Visor in boot.img)."
   echo "1. Flash piano-uefi-*-installer.zip in OrangeFox/TWRP (or run ./flash.sh --boot-img boot-uefi.img)."
   echo "2. Stage ESP payload: ./flash.sh --release ./dist/xiaomi-piano --esp-mount /mnt/esp"
   echo "3. Place decompressed fydeos.img at <userdata or win_data>/fydeos/fydeos.img"

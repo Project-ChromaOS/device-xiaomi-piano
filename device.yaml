@@ -8,7 +8,7 @@ device:
   gpu_profile: qcom-adreno
 
 boot:
-  uefi_repo: xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi
+  uefi_repo: Project-ChromaOS/UEFI-ChromaOS
   bootmgr: external
   kernel: kernel/Image
   dtb: kernel/sm8750-xiaomi-piano-desktop.dtb

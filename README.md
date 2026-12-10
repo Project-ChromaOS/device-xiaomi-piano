@@ -22,7 +22,7 @@ Reference device enablement repository for **Xiaomi Pad 8 Pro (`piano` / Qualcom
 
 - **Kernel (`7.4.0-rc2-piano-fydeos`)**: [`Project-ChromaOS/linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) (`arch/arm64/dts/qcom/sm8750-xiaomi-piano-desktop.dts`)
   - Fragment merge order under `arch/arm64/configs/`: `defconfig` + `sm8750-desktop.config` + `sm8750-peripherals.config` + `piano-desktop-diag.config` + `piano-persistent.config` + `piano-release.config` (plus `sm8750-waydroid.config` for ARC++ / containers).
-- **UEFI Firmware**: [`xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi`](https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi) (`Mu-Silicium` + `selector` + Visor boot manager on the ESP — no `uefi_a` or `dtbo_a` partition replacement required)
+- **UEFI Firmware**: [`Project-ChromaOS/UEFI-ChromaOS`](https://github.com/Project-ChromaOS/UEFI-ChromaOS) (based on [`xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi`](https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi): `Mu-Silicium` + `selector` + Visor boot manager on the ESP — no `uefi_a` or `dtbo_a` partition replacement required)
 
 ## Building a Flashable Release
 
@@ -46,7 +46,7 @@ sudo python3 tools/verify-image.py \
 
 ## Flashing (`loopback` dual-boot with Visor)
 
-1. Unlock Bootloader and install [`android_device_xiaomi_piano-uefi`](https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi):
+1. Unlock Bootloader and install [`Project-ChromaOS/UEFI-ChromaOS`](https://github.com/Project-ChromaOS/UEFI-ChromaOS):
    - Either flash `piano-uefi-*-installer.zip` in OrangeFox / TWRP (automatically injects `selector` + `Mu-piano.img` into `boot_a`/`boot_b` and creates a 512 MiB Visor `ESP` if needed),
    - Or test non-destructively once via `fastboot boot boot-uefi.img`.
 2. Copy the ChromaOS ESP payload (`esp/loader/entries/chroma-piano.conf` and `esp/fydeos/`) onto your mounted `ESP` without overwriting Visor (`EFI/BOOT/BOOTAA64.EFI`):
