@@ -24,8 +24,8 @@ Reference device enablement repository for **Xiaomi Pad 8 Pro (`piano` / Qualcom
 
 ## Upstream Component Repositories
 
-- **Kernel (`7.4.0-rc2-piano-fydeos`)**: [`Project-ChromaOS/linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) (`arch/arm64/dts/qcom/sm8750-xiaomi-piano-desktop.dts`)
-  - Fragment merge order under `arch/arm64/configs/`: `defconfig` + `sm8750-desktop.config` + `sm8750-peripherals.config` + `piano-desktop-diag.config` + `piano-persistent.config` + `piano-release.config` (plus `sm8750-waydroid.config` for ARC++ / containers).
+- **Kernel (`7.4.0-rc6-piano-fydeos`)**: [`Project-ChromaOS/linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) (`arch/arm64/dts/qcom/sm8750-xiaomi-piano-desktop.dts`)
+  - Fragment merge order under `arch/arm64/configs/`: `defconfig` + `sm8750-desktop.config` + `sm8750-netfilter.config` + `sm8750-peripherals.config` + `sm8750-waydroid.config` + `piano-desktop-diag.config` + `piano-persistent.config` + `piano-release.config` + `chromaos-fydeos.config`.
 - **UEFI Firmware**: [`Project-ChromaOS/UEFI-ChromaOS`](https://github.com/Project-ChromaOS/UEFI-ChromaOS) (based on [`xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi`](https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi): `Mu-Silicium` + `selector` + Visor boot manager on the ESP — no `uefi_a` or `dtbo_a` partition replacement required)
 
 ## Building a Flashable Release
@@ -45,7 +45,7 @@ sudo python3 tools/chroma-build.py \
 
 sudo python3 tools/verify-image.py \
   --release ./dist/xiaomi-piano \
-  --kver 7.4.0-rc2-piano-fydeos
+  --kver 7.4.0-rc6-piano-fydeos
 ```
 
 ## Flashing (`loopback` dual-boot with Visor)

@@ -32,7 +32,7 @@ boot:
 
 kernel:
   repo: Project-ChromaOS/linux-chromaos
-  version: 7.4.0-rc2-piano-fydeos
+  version: 7.4.0-rc6-piano-fydeos
   modules: kernel/modules.tar.zst
   firmware_sets:
     - common/regulatory
