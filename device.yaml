@@ -34,7 +34,11 @@ kernel:
   repo: Project-ChromaOS/linux-chromaos
   version: 7.4.0-rc2-piano-fydeos
   modules: kernel/modules.tar.zst
-  firmware: firmware/firmware.tar.zst
+  firmware_sets:
+    - common/regulatory
+    - wlan/qcom-wcn7860
+    - soc/qcom-sm8750
+    - board/xiaomi-piano
   prune_old_modules: true
 
 features:
