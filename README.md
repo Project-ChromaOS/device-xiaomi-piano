@@ -1,6 +1,8 @@
 # device-xiaomi-piano
 
+[![CI](https://github.com/Project-ChromaOS/device-xiaomi-piano/actions/workflows/ci.yml/badge.svg)](https://github.com/Project-ChromaOS/device-xiaomi-piano/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Kernel: 7.4.0-rc6-piano-fydeos](https://img.shields.io/badge/Kernel-7.4.0--rc6--piano--fydeos-green)
 ![Device: Xiaomi Pad 8 Pro](https://img.shields.io/badge/Device-Xiaomi%20Pad%208%20Pro%20(piano)-orange)
 ![SoC: SM8750](https://img.shields.io/badge/SoC-Snapdragon%208%20Elite%20(sm8750)-blue)
 
@@ -30,7 +32,17 @@ Reference device enablement repository for **Xiaomi Pad 8 Pro (`piano` / Qualcom
 
 ## Building a Flashable Release
 
-From the `ChromaOS` repository root (inside Linux / WSL2):
+Using the unified [`Project-ChromaOS/build`](https://github.com/Project-ChromaOS/build) orchestrator:
+
+```bash
+git clone https://github.com/Project-ChromaOS/build.git && cd build
+./compile.sh BOARD=xiaomi-piano TASK=sync
+./compile.sh BOARD=xiaomi-piano TASK=validate
+sudo ./compile.sh BOARD=xiaomi-piano TASK=image VMWARE=/path/to/chromiumos.vmdk
+sudo ./compile.sh BOARD=xiaomi-piano TASK=verify
+```
+
+Or directly from the `ChromaOS` repository root (inside Linux / WSL2):
 
 ```bash
 python3 tools/validate-device.py --device ../device-xiaomi-piano --strict-files

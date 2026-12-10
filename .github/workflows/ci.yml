@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-device:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout device-xiaomi-piano
+        uses: actions/checkout@v4
+        with:
+          path: device-xiaomi-piano
+
+      - name: Checkout ChromaOS tooling
+        uses: actions/checkout@v4
+        with:
+          repository: Project-ChromaOS/ChromaOS
+          path: ChromaOS
+
+      - name: Set up Python and tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-yaml zstd
+
+      - name: Run strict device validation
+        run: python3 ChromaOS/tools/validate-device.py --device ./device-xiaomi-piano --strict-files
+
+      - name: Verify kernel Image, DTB, modules archive, and flash.sh
+        run: |
+          bash -n device-xiaomi-piano/flash.sh
+          python3 - <<'PY'
+          import subprocess, yaml
+          from pathlib import Path
+
+          dev = Path("device-xiaomi-piano")
+          cfg = yaml.safe_load((dev / "device.yaml").read_text())
+          kver = cfg["kernel"]["version"]
+
+          img = (dev / cfg["boot"]["kernel"]).read_bytes()[:64]
+          assert img[:2] == b"MZ" and img[0x38:0x3C] == b"ARMd", "Invalid ARM64 Linux Image header"
+
+          dtb = (dev / cfg["boot"]["dtb"]).read_bytes()[:4]
+          assert dtb == b"\xd0\x0d\xfe\xed", "Invalid FDT magic"
+
+          out = subprocess.check_output(
+              f"zstd -dc '{dev / cfg['kernel']['modules']}' | tar -tf -",
+              shell=True,
+              text=True,
+          ).splitlines()
+          members = {line.lstrip("./") for line in out}
+          assert f"{kver}/modules.dep" in members, f"Missing {kver}/modules.dep"
+          assert f"{kver}/extra/xt_quota2.ko" in members, f"Missing {kver}/extra/xt_quota2.ko"
+          print(f"[PASS] Verified Image, DTB, flash.sh, and {len(members)} module archive entries for {kver}")
+          PY
