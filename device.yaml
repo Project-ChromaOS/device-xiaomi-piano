@@ -1,0 +1,62 @@
+os_label: FydeOS 23.1
+
+device:
+  vendor: xiaomi
+  codename: piano
+  name: Xiaomi Pad 8 Pro
+  soc: sm8750
+  gpu_profile: qcom-adreno
+
+boot:
+  uefi: boot/uefi.img
+  dtbo: boot/dtbo_a.img
+  kernel: kernel/Image
+  dtb: kernel/sm8750-xiaomi-piano-desktop.dtb
+  esp_subdir: fydeos
+  image_relpath: /fydeos/fydeos.img
+  partlabel: win_data
+  rootpart: 3
+  timeout: 3
+  cmdline:
+    - cpuidle.governor=teo
+  early_modules:
+    - phy_qcom_qmp_combo
+    - fsa4480
+    - qcom_q6v5_pas
+    - ucsi_glink
+    - pmic_glink_altmode
+    - msm
+    - spi_geni_qcom
+  drm_wait_paths:
+    - /dev/dri/renderD128
+    - /sys/bus/platform/drivers/msm_dpu/ae01000.display-controller
+
+kernel:
+  repo: Project-ChromaOS/linux-sm8750
+  version: 7.4.0-rc2-piano-fydeos
+  modules: kernel/modules.tar.zst
+  firmware: firmware/firmware.tar.zst
+  prune_old_modules: true
+
+features:
+  crostini_bridge: true
+
+android:
+  dri_devices:
+    - [226, 0, /dev/dri/card0]
+    - [226, 1, /dev/dri/card1]
+
+chrome:
+  remove_flags:
+    - "--disable-features=FallbackToSWIfGLES3NotSupported"
+    - "--remote-debugging-port=9229"
+  add_flags:
+    - "--disable-features=CrosBatterySaver"
+    - "--ignore-gpu-blocklist"
+    - "--enable-gpu-rasterization"
+    - "--use-vulkan=native"
+    - "--enable-features=Vulkan,TreesInViz,WebMachineLearningNeuralNetwork"
+
+overlays:
+  rootfs: rootfs-overlay
+  state: state-overlay
