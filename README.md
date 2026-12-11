@@ -71,3 +71,7 @@ sudo python3 tools/verify-image.py \
    ```
 3. Decompress `fydeos/fydeos.img.gz` and place `fydeos.img` at `<userdata>/media/0/fydeos/fydeos.img` (or `<userdata|win_data>/fydeos/fydeos.img`). ChromaOS's universal `initramfs` probes `win_data`, `Data`, `userdata`, `chroma`, and `linux` automatically.
 4. Select **Xiaomi Pad 8 Pro (FydeOS 23.1)** inside the **Visor** boot menu (volume keys move, power selects).
+
+## Community
+
+- **QQ Group (交流群)**: `1092274657`
