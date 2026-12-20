@@ -53,6 +53,8 @@ jobs:
           ).splitlines()
           members = {line.lstrip("./") for line in out}
           assert f"{kver}/modules.dep" in members, f"Missing {kver}/modules.dep"
-          assert f"{kver}/extra/xt_quota2.ko" in members, f"Missing {kver}/extra/xt_quota2.ko"
+          assert f"{kver}/kernel/drivers/power/supply/xiaomi_mca.ko" in members, f"Missing {kver}/kernel/drivers/power/supply/xiaomi_mca.ko"
+          assert f"{kver}/kernel/drivers/net/wireless/ath/ath12k/wifi7/ath12k_wifi7.ko" in members, f"Missing ath12k_wifi7.ko"
+          assert f"{kver}/kernel/drivers/media/platform/qcom/iris/qcom-iris.ko" in members, f"Missing qcom-iris.ko"
           print(f"[PASS] Verified Image, DTB, flash.sh, and {len(members)} module archive entries for {kver}")
           PY
