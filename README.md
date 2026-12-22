@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Project-ChromaOS/device-xiaomi-piano/actions/workflows/ci.yml/badge.svg)](https://github.com/Project-ChromaOS/device-xiaomi-piano/actions/workflows/ci.yml)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
-![Kernel: 7.4.0-rc6-piano-fydeos](https://img.shields.io/badge/Kernel-7.4.0--rc6--piano--fydeos-green)
+![Kernel: 7.4.0-rc6-piano-chromaos](https://img.shields.io/badge/Kernel-7.4.0--rc6--piano--chromaos-green)
 ![Device: Xiaomi Pad 8 Pro](https://img.shields.io/badge/Device-Xiaomi%20Pad%208%20Pro%20(piano)-orange)
 ![SoC: SM8750](https://img.shields.io/badge/SoC-Snapdragon%208%20Elite%20(sm8750)-blue)
 
@@ -26,7 +26,7 @@ Reference device enablement repository for **Xiaomi Pad 8 Pro (`piano` / Qualcom
 
 ## Upstream Component Repositories
 
-- **Kernel (`7.4.0-rc6-piano-fydeos`)**: [`Project-ChromaOS/linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) (`arch/arm64/dts/qcom/sm8750-xiaomi-piano-desktop.dts`)
+- **Kernel (`7.4.0-rc6-piano-chromaos`)**: [`Project-ChromaOS/linux-chromaos`](https://github.com/Project-ChromaOS/linux-chromaos) (`arch/arm64/dts/qcom/sm8750-xiaomi-piano-desktop.dts`)
   - Fragment merge order under `arch/arm64/configs/`: `defconfig` + `sm8750-desktop.config` + `sm8750-netfilter.config` + `sm8750-peripherals.config` + `sm8750-waydroid.config` + `piano-desktop-diag.config` + `piano-persistent.config` + `piano-release.config` + `chromaos-fydeos.config`.
 - **UEFI Firmware**: [`Project-ChromaOS/UEFI-ChromaOS`](https://github.com/Project-ChromaOS/UEFI-ChromaOS) (based on [`xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi`](https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-uefi): `Mu-Silicium` + `selector` + Visor boot manager on the ESP — no `uefi_a` or `dtbo_a` partition replacement required)
 
@@ -57,7 +57,7 @@ sudo python3 tools/chroma-build.py \
 
 sudo python3 tools/verify-image.py \
   --release ./dist/xiaomi-piano \
-  --kver 7.4.0-rc6-piano-fydeos
+  --kver 7.4.0-rc6-piano-chromaos
 ```
 
 ## Flashing (`loopback` dual-boot with Visor)
