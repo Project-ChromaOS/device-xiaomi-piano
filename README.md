@@ -1,7 +1,7 @@
 # device-xiaomi-piano
 
 [![CI](https://github.com/Project-ChromaOS/device-xiaomi-piano/actions/workflows/ci.yml/badge.svg)](https://github.com/Project-ChromaOS/device-xiaomi-piano/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 ![Kernel: 7.4.0-rc6-piano-fydeos](https://img.shields.io/badge/Kernel-7.4.0--rc6--piano--fydeos-green)
 ![Device: Xiaomi Pad 8 Pro](https://img.shields.io/badge/Device-Xiaomi%20Pad%208%20Pro%20(piano)-orange)
 ![SoC: SM8750](https://img.shields.io/badge/SoC-Snapdragon%208%20Elite%20(sm8750)-blue)
